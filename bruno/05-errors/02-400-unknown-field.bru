@@ -1,0 +1,23 @@
+meta {
+  name: 400 unknown field
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "X",
+    "email": "x{{suffix}}@example.test",
+    "role": "admin"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

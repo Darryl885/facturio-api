@@ -1,0 +1,15 @@
+meta {
+  name: Get deleted client
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/clients/{{clientId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

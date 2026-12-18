@@ -1,0 +1,17 @@
+meta {
+  name: List clients
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/clients?limit=5&offset=0
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.meta.limit: eq 5
+  res.body.data: isArray
+}

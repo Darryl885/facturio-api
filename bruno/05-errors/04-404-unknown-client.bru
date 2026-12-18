@@ -1,0 +1,16 @@
+meta {
+  name: 404 unknown client
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/clients/999999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq NOT_FOUND
+}

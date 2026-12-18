@@ -1,0 +1,23 @@
+meta {
+  name: 409 duplicate email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Dup",
+    "email": "{{clientEmail}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq CONFLICT
+}

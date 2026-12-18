@@ -1,0 +1,22 @@
+meta {
+  name: Update client
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/v1/clients/{{clientId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Atelier Renamed {{suffix}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: contains Renamed
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 400 decimal amount
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/v1/invoices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientId": {{clientId}},
+    "number": "INV-{{suffix}}-x3",
+    "amountCents": 12.5,
+    "issuedOn": "2026-03-01",
+    "status": "sent"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

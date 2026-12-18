@@ -1,0 +1,16 @@
+meta {
+  name: List client invoices
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/v1/clients/{{clientId}}/invoices
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.meta.total: eq 2
+}

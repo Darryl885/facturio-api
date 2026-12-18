@@ -1,0 +1,16 @@
+meta {
+  name: Search clients
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/clients?q=Atelier
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.meta.total: gte 1
+}

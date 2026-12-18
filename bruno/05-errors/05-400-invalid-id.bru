@@ -1,0 +1,16 @@
+meta {
+  name: 400 invalid id
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/clients/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+}

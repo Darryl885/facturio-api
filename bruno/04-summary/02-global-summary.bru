@@ -1,0 +1,17 @@
+meta {
+  name: Global summary
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/invoices/summary
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.clientCount: gte 1
+  res.body.byCurrency: isArray
+}

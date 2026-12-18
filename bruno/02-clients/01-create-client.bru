@@ -1,0 +1,33 @@
+meta {
+  name: Create client
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Atelier {{suffix}}",
+    "email": "Atelier-{{suffix}}@Example.test"
+  }
+}
+
+vars:post-response {
+  clientId: res.body.id
+  clientEmail: res.body.email
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isNumber
+  res.body.email: isString
+}
+
+docs {
+  L'email est normalisé en minuscules par l'API.
+}

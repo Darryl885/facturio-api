@@ -1,0 +1,25 @@
+meta {
+  name: 409 duplicate invoice number
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/v1/invoices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientId": {{clientId}},
+    "number": "{{invoiceNumber}}",
+    "amountCents": 2500,
+    "issuedOn": "2026-03-01",
+    "status": "sent"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Update invoice status
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/v1/invoices/{{invoiceId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "paid"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq paid
+}

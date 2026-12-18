@@ -1,0 +1,16 @@
+meta {
+  name: List invoices with filters
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/invoices?clientId={{clientId}}&status=sent&from=2026-01-01&to=2026-12-31
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.meta.total: eq 1
+}

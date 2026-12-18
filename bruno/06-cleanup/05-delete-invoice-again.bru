@@ -1,0 +1,15 @@
+meta {
+  name: Delete invoice again
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/v1/invoices/{{invoiceId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

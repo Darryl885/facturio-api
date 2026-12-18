@@ -1,0 +1,26 @@
+meta {
+  name: 400 FK unknown client
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/invoices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientId": 999999,
+    "number": "INV-{{suffix}}-x1",
+    "amountCents": 2500,
+    "issuedOn": "2026-03-01",
+    "status": "sent"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq INVALID_REFERENCE
+}

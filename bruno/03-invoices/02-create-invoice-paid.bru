@@ -1,0 +1,30 @@
+meta {
+  name: Create invoice paid
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/invoices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientId": {{clientId}},
+    "number": "INV-{{suffix}}-2",
+    "amountCents": 4000,
+    "issuedOn": "2026-03-01",
+    "status": "paid"
+  }
+}
+
+vars:post-response {
+  invoice2Id: res.body.id
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq paid
+}

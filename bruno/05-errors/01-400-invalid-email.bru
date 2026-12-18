@@ -1,0 +1,23 @@
+meta {
+  name: 400 invalid email
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "X",
+    "email": "not-an-email"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 400 injection in number
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/v1/invoices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientId": {{clientId}},
+    "number": "x'; DROP TABLE invoices;--",
+    "amountCents": 2500,
+    "issuedOn": "2026-03-01",
+    "status": "sent"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,8 @@
+meta {
+  name: Facturio API v1
+}
+
+script:pre-request {
+  // Suffixe unique par exécution : emails et numéros de facture ne collisionnent pas entre deux runs.
+  if (!bru.getVar("suffix")) { bru.setVar("suffix", String(Date.now())); }
+}

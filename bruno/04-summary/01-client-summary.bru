@@ -1,0 +1,18 @@
+meta {
+  name: Client summary
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/clients/{{clientId}}/summary
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.byCurrency[0].currency: eq EUR
+  res.body.byCurrency[0].paidCents: eq 6500
+  res.body.byCurrency[0].totalCents: eq 6500
+}
